@@ -1,0 +1,112 @@
+.node { direction: ltr; }
+[dir="rtl"] .node { direction: rtl; }
+
+.tree, .tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+.tree ul { padding-top: 24px; position: relative; }
+.tree li {
+    position: relative;
+    padding: 24px 8px 0;
+    text-align: center;
+}
+
+/* خطوط الربط */
+.tree ul::before {            /* خط نازل من الأب */
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    height: 24px;
+    border-left: 2px solid rgba(181, 131, 47, .6);
+}
+.tree li::before, .tree li::after {   /* الخط الأفقي بين الإخوان */
+    content: "";
+    position: absolute;
+    top: 0; width: 50%; height: 24px;
+    border-top: 2px solid rgba(181, 131, 47, .6);
+}
+.tree li::before { right: 50%; }
+.tree li::after  { left: 50%; border-left: 2px solid rgba(181, 131, 47, .6); }
+.tree li:only-child::before, .tree li:only-child::after { display: none; }
+.tree li:only-child { padding-top: 0; }
+.tree li:first-child::before, .tree li:last-child::after { border: 0; }
+.tree li:last-child::before  { border-right: 2px solid rgba(181, 131, 47, .6); border-radius: 0 8px 0 0; }
+.tree li:first-child::after  { border-radius: 8px 0 0 0; }
+.tree > li { padding-top: 0; }
+.tree > li::before, .tree > li::after { display: none; }
+
+/* المربع */
+.node {
+    display: inline-block;
+    min-width: 110px;
+    max-width: 110px;
+    padding: 10px;
+    border: 1px solid rgba(181, 131, 47, .6);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .05);
+    cursor: pointer;
+    transition: max-width .25s, min-width .25s, box-shadow .25s;
+}
+.node-head img {
+    width: 48px; height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 6px;
+}
+.node-info { display: none; font-size: .85em; text-align: start; margin-top: 8px; }
+.node-info p { margin: 2px 0; }
+
+/* يكبر ويظهر المعلومات */
+.node.open {
+    min-width: 220px;
+    max-width: 220px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    position: relative;
+    z-index: 5;
+}
+.node.open .node-info { display: block; }
+.node:focus-visible { outline: 2px solid currentColor; }
+
+/* ---- الخريطة ---- */
+.viewport {
+    position: relative;
+    height: 70vh;
+    margin: 0 12px 40px;
+    overflow: hidden;
+    border: 1px solid rgba(181, 131, 47, .35);
+    border-radius: 16px;
+    cursor: grab;
+    touch-action: none;      /* نتحكم بالسحب والقرص بأنفسنا */
+    user-select: none;
+    direction: ltr;
+}
+.viewport:active { cursor: grabbing; }
+.canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: max-content;
+    padding: 24px;
+    transform-origin: 0 0;
+}
+.controls {
+    position: absolute;
+    top: 10px; inset-inline-end: 10px;
+    z-index: 20;
+    display: flex; gap: 6px;
+    direction: ltr;
+}
+.controls button { min-width: 38px; }
+
+/* الزوجين */
+.couple { display: inline-flex; align-items: flex-start; gap: 6px; }
+.knot { align-self: center; color: rgba(181, 131, 47, .9); font-size: 1.1em; }
+
+/* لوحة الإضافة */
+.add-panel { margin-bottom: 12px; }
+.add-panel summary { cursor: pointer; font-weight: 700; }
+.add-panel form { margin-top: 12px; }
